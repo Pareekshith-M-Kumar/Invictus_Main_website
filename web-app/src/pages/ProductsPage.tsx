@@ -36,6 +36,14 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [isMuted, setIsMuted] = useState(true);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    if (videoRef.current) {
+      videoRef.current.volume = 0;
+      videoRef.current.muted = true;
+    }
+  }, [activeSpice.id]);
 
   const detailsRef = useRef<HTMLDivElement>(null);
 
@@ -73,29 +81,35 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
         {/* Dynamic Video Showcase for the currently selected spice */}
         <div className="relative w-full h-[480px] lg:h-[560px] overflow-hidden bg-black">
           <video
+            ref={videoRef}
             key={activeSpice.id}
             autoPlay
             loop
             muted={isMuted}
             playsInline
-            className="absolute inset-0 w-full h-full object-cover opacity-60"
+            className="absolute inset-0 w-full h-full object-cover opacity-100"
           >
-            {/* Real high quality logistics/crop footage */}
+            {/* Custom background video bg_intro with 100% opacity and zero volume */}
+            <source src="/bg_intro.mp4" type="video/mp4" />
+            <source src="bg_intro.mp4" type="video/mp4" />
+            <source src="/bg_intro.webm" type="video/webm" />
+            <source src="/bg_intro" type="video/mp4" />
+            {/* Real high quality logistics/crop footage fallback */}
             <source 
               src="https://assets.mixkit.co/videos/preview/mixkit-hands-holding-and-showing-fresh-spices-42795-large.mp4" 
               type="video/mp4" 
             />
           </video>
 
-          <div className="absolute inset-0 bg-gradient-to-r from-[#003525]/95 via-[#003525]/85 to-black/40"></div>
-          <div className="absolute inset-0 bg-gradient-to-t from-[#081d2c] via-transparent to-black/30"></div>
+          <div className="absolute inset-0 bg-gradient-to-r from-[#003525]/80 via-[#003525]/50 to-transparent pointer-events-none"></div>
+          <div className="absolute inset-0 bg-gradient-to-t from-[#081d2c]/90 via-transparent to-black/30 pointer-events-none"></div>
 
           {/* Hero details for currently active spice */}
           <div className="relative z-10 max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex flex-col justify-center">
             <div className="max-w-2xl">
               
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-[#dbaa53] text-[#00281c] text-xs font-bold uppercase tracking-wider mb-4 shadow">
-                <span>Commodity #{activeSpice.id} of 37</span> • <span>HS Code: {activeSpice.hsCode}</span>
+                <span>Commodity #{activeSpice.id} of {SPICES_DATA.length}</span> • <span>HS Code: {activeSpice.hsCode}</span>
               </div>
 
               <h1 className="text-3xl sm:text-5xl font-serif font-bold text-white mb-3">
@@ -159,7 +173,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
               <h2 className="text-lg font-serif font-bold text-[#081d2c] flex items-center gap-2">
                 <span>Export Spice Commodities</span>
                 <span className="text-xs font-sans font-normal text-gray-500 bg-[#e1f0ff] px-2 py-0.5 rounded-full">
-                  All 37 varieties from official catalog
+                  All {SPICES_DATA.length} export varieties from official catalog
                 </span>
               </h2>
               <p className="text-xs text-[#404944]">
@@ -197,7 +211,23 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
                   <img 
                     src={spice.image} 
                     alt={spice.name}
-                    className="w-10 h-10 rounded-md object-cover border border-black/10" 
+                    className="w-10 h-10 rounded-md object-cover border border-black/10"
+                    onError={(e) => {
+                      const target = e.currentTarget;
+                      if (!target.dataset.triedNumber) {
+                        target.dataset.triedNumber = "true";
+                        target.src = `/spices/${spice.id}.jpg`;
+                      } else if (!target.dataset.triedPng) {
+                        target.dataset.triedPng = "true";
+                        target.src = `/spices/${spice.id}.png`;
+                      } else if (!target.dataset.triedNamePng) {
+                        target.dataset.triedNamePng = "true";
+                        target.src = spice.image.replace('.jpg', '.png');
+                      } else if (!target.dataset.triedFallback && spice.fallbackImage) {
+                        target.dataset.triedFallback = "true";
+                        target.src = spice.fallbackImage;
+                      }
+                    }}
                   />
                   <div>
                     <div className="flex items-center gap-1.5">
@@ -244,11 +274,25 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
           <div className="lg:col-span-5 space-y-6">
             
             <div className="bg-white p-4 rounded-xl border border-[#c8dcf0] shadow-md relative overflow-hidden group">
-              <div className="relative h-[380px] sm:h-[440px] rounded-lg overflow-hidden bg-gray-100">
+              <div className="relative h-[380px] sm:h-[440px] rounded-lg overflow-hidden bg-[#f5f0e8]">
                 <img 
+                  key={activeSpice.id}
                   src={activeSpice.image} 
                   alt={activeSpice.name}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" 
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  onError={(e) => {
+                    const target = e.currentTarget;
+                    if (!target.dataset.triedNumberPng) {
+                      target.dataset.triedNumberPng = "true";
+                      target.src = `/spices/${activeSpice.id}.png`;
+                    } else if (!target.dataset.triedJpg) {
+                      target.dataset.triedJpg = "true";
+                      target.src = `/spices/${activeSpice.id}.jpg`;
+                    } else if (!target.dataset.triedFallback && activeSpice.fallbackImage) {
+                      target.dataset.triedFallback = "true";
+                      target.src = activeSpice.fallbackImage;
+                    }
+                  }}
                 />
                 
                 {/* Floating Badge */}
@@ -299,7 +343,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
                 <Send className="w-3.5 h-3.5 text-[#dbaa53]" /> Request Container RFQ
               </button>
               <a
-                href={`https://wa.me/919008567327?text=Inquiring%20about%20${encodeURIComponent(activeSpice.name)}%20(HS%20Code:%20${encodeURIComponent(activeSpice.hsCode)})`}
+                href={`https://wa.me/919008567827?text=Inquiring%20about%20${encodeURIComponent(activeSpice.name)}%20(HS%20Code:%20${encodeURIComponent(activeSpice.hsCode)})`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="py-3 px-4 bg-[#25D366] hover:bg-[#20ba5a] text-white font-semibold text-xs rounded-md flex items-center justify-center gap-1.5 shadow"

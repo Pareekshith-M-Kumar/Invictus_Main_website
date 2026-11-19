@@ -15,7 +15,7 @@ interface FooterProps {
 }
 
 export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
-  const phoneNumber = "9008567327";
+  const phoneNumber = "9008567827";
   const whatsappUrl = `https://wa.me/91${phoneNumber}?text=Hello%20INVICTUS-CORE%20Trade%20Desk,%20I%20would%20like%20to%20inquire%20about%20spice%20export%20commodities.`;
 
   return (
@@ -72,8 +72,22 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           {/* Col 1: Identity */}
           <div>
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 rounded-lg bg-[#174d3a] border border-[#dbaa53]/40 flex items-center justify-center text-[#dbaa53] font-serif font-bold text-lg">
-                IC
+              <div className="w-10 h-10 rounded-full bg-[#003525] border border-[#dbaa53]/40 flex items-center justify-center overflow-hidden text-[#dbaa53] font-serif font-bold text-lg">
+                <img 
+                  src="/logo.jpeg" 
+                  alt="INVICTUS-CORE Logo" 
+                  className="w-full h-full object-contain p-0.5"
+                  onError={(e) => {
+                    const target = e.currentTarget;
+                    if (!target.dataset.triedJpg) {
+                      target.dataset.triedJpg = "true";
+                      target.src = "/logo.jpg";
+                    } else {
+                      target.style.display = 'none';
+                    }
+                  }}
+                />
+                <span className="logo-fallback">IC</span>
               </div>
               <div>
                 <h4 className="font-serif font-bold text-white tracking-wide text-lg">INVICTUS-CORE</h4>
@@ -159,8 +173,8 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               </div>
               <div className="flex items-center gap-2.5">
                 <Mail className="w-4 h-4 text-[#dbaa53] shrink-0" />
-                <a href="mailto:export@invictuscore.trade" className="hover:text-white transition-colors">
-                  export@invictuscore.trade
+                <a href="mailto:manohar.mn@invictus-global.in" className="hover:text-white transition-colors">
+                  manohar.mn@invictus-global.in
                 </a>
               </div>
               

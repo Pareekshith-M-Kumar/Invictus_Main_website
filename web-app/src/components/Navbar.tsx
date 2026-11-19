@@ -7,8 +7,7 @@ import {
   FileText, 
   ShieldCheck,
   Send,
-  MessageCircle,
-  User
+  MessageCircle
 } from 'lucide-react';
 
 interface NavbarProps {
@@ -19,7 +18,7 @@ interface NavbarProps {
 export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const pages = ['Home', 'Products', 'How We Work', 'Our Team', 'Contact Us'];
-  const phoneNumber = "9008567327";
+  const phoneNumber = "9008567827";
 
   return (
     <header className="sticky top-0 z-50 bg-[#f6f9ff]/95 backdrop-blur-md border-b border-[#c8dcf0] transition-all">
@@ -54,8 +53,29 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
             onClick={() => onNavigate('Home')}
             className="flex items-center gap-3 cursor-pointer group"
           >
-            <div className="w-11 h-11 rounded-lg bg-[#003525] flex items-center justify-center text-[#dbaa53] font-serif font-extrabold text-xl shadow-md border border-[#174d3a] group-hover:bg-[#174d3a] transition-all">
-              IC
+            <div className="w-12 h-12 rounded-full bg-[#003525] flex items-center justify-center overflow-hidden text-[#dbaa53] font-serif font-extrabold text-xl shadow-md border-2 border-[#174d3a] group-hover:border-[#dbaa53] transition-all">
+              <img 
+                src="/logo.jpeg" 
+                alt="Logo" 
+                className="w-full h-full object-contain p-1 rounded-full"
+                onError={(e) => {
+                  const target = e.currentTarget;
+                  if (!target.dataset.triedJpg) {
+                    target.dataset.triedJpg = "true";
+                    target.src = "/logo.jpg";
+                  } else if (!target.dataset.triedIcon) {
+                    target.dataset.triedIcon = "true";
+                    target.src = "/icon.jpeg";
+                  } else {
+                    target.style.display = "none";
+                    const emblem = target.nextElementSibling as HTMLElement;
+                    if (emblem) emblem.style.display = "flex";
+                  }
+                }}
+              />
+              <span className="hidden w-full h-full items-center justify-center font-serif text-[#dbaa53] text-lg font-bold">
+                IC
+              </span>
             </div>
             <div className="flex flex-col">
               <span className="font-serif font-bold text-xl tracking-tight text-[#081d2c] flex items-center gap-2">
@@ -67,18 +87,18 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
             </div>
           </div>
 
-          {/* Desktop Nav Links */}
-          <nav className="hidden md:flex items-center space-x-1 lg:space-x-2">
+          {/* Desktop Nav Links - Oval Pill Bar & Oval Buttons */}
+          <nav className="hidden md:flex items-center p-1.5 rounded-full bg-[#eef5fc] border border-[#c8dcf0] shadow-inner space-x-1">
             {pages.map((page) => {
               const isActive = currentPage === page;
               return (
                 <button
                   key={page}
                   onClick={() => onNavigate(page)}
-                  className={`px-3.5 py-2 rounded-md text-xs font-semibold uppercase tracking-wider transition-all duration-200 ${
+                  className={`px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-300 ${
                     isActive 
-                      ? 'text-[#003525] bg-[#e1f0ff] border-b-2 border-[#003525]' 
-                      : 'text-[#404944] hover:text-[#003525] hover:bg-[#ecf5ff]'
+                      ? 'text-[#003525] bg-white shadow-sm border border-[#c8dcf0]' 
+                      : 'text-[#404944] hover:text-[#003525] hover:bg-white/60'
                   }`}
                 >
                   {page}
@@ -96,16 +116,13 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
               <Send className="w-3.5 h-3.5 text-[#dbaa53]" />
               <span>Request Export Enquiry</span>
             </button>
-            <div className="w-9 h-9 rounded-full bg-[#e1f0ff] flex items-center justify-center text-[#174d3a] border border-[#c8dcf0]">
-              <User className="w-4 h-4" />
-            </div>
           </div>
 
           {/* Mobile menu button */}
           <div className="flex md:hidden items-center gap-2">
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-md text-[#081d2c] hover:bg-[#e1f0ff] focus:outline-none"
+              className="p-2 rounded-full text-[#081d2c] hover:bg-[#e1f0ff] focus:outline-none"
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
@@ -124,9 +141,9 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
                 onNavigate(page);
                 setMobileMenuOpen(false);
               }}
-              className={`w-full text-left px-4 py-3 rounded-md text-sm font-semibold tracking-wide ${
+              className={`w-full text-left px-5 py-3 rounded-full text-sm font-semibold tracking-wide transition-all ${
                 currentPage === page 
-                  ? 'bg-[#174d3a] text-white' 
+                  ? 'bg-[#174d3a] text-white shadow' 
                   : 'text-[#081d2c] hover:bg-[#e1f0ff]'
               }`}
             >

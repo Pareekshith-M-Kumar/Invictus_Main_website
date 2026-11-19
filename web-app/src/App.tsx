@@ -22,7 +22,7 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#f6f9ff] text-[#081d2c] font-sans selection:bg-[#dbaa53] selection:text-[#00281c]">
+    <div className="min-h-screen w-full flex flex-col bg-[#f6f9ff] text-[#081d2c] font-sans selection:bg-[#dbaa53] selection:text-[#00281c]">
       
       {/* 1. Global Navigation Bar */}
       <Navbar 
@@ -31,7 +31,7 @@ export function App() {
       />
 
       {/* 2. Main Page Render Based on Current Route */}
-      <main className="flex-1">
+      <main className="flex-1 w-full">
         {currentPage === 'Home' && (
           <HomePage 
             onNavigate={handleNavigate} 

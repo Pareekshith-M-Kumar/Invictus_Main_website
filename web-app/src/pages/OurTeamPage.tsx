@@ -2,9 +2,22 @@ import React from 'react';
 import { 
   Award,
   ChevronRight,
-  UserCheck
+  UserCheck,
+  Cpu,
+  ExternalLink
 } from 'lucide-react';
 import { TEAM_MEMBERS } from '../data';
+
+const LinkedinIcon = ({ className = "w-4 h-4" }: { className?: string }) => (
+  <svg 
+    className={className} 
+    fill="currentColor" 
+    viewBox="0 0 24 24" 
+    aria-hidden="true"
+  >
+    <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+  </svg>
+);
 
 interface OurTeamPageProps {
   onNavigateToContact: () => void;
@@ -30,7 +43,7 @@ export const OurTeamPage: React.FC<OurTeamPageProps> = ({ onNavigateToContact })
         </div>
       </section>
 
-      {/* 2. PARALLEL ALTERNATING TEAM MEMBERS SECTION (Zig-Zag as specifically requested) */}
+      {/* 2. PARALLEL ALTERNATING TEAM MEMBERS SECTION (Zig-Zag) */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
         
         <div className="space-y-16">
@@ -51,9 +64,29 @@ export const OurTeamPage: React.FC<OurTeamPageProps> = ({ onNavigateToContact })
                     <div className="relative group overflow-hidden rounded-xl border border-[#c8dcf0] bg-gray-50 shadow-inner">
                       <div className="h-[360px] sm:h-[400px] w-full overflow-hidden">
                         <img 
+                          key={member.id}
                           src={member.image} 
                           alt={member.name}
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
+                          onError={(e) => {
+                            const target = e.currentTarget;
+                            if (!target.dataset.triedJpg) {
+                              target.dataset.triedJpg = "true";
+                              target.src = member.image.replace('.jpeg', '.jpg');
+                            } else if (!target.dataset.triedNumJpeg) {
+                              target.dataset.triedNumJpeg = "true";
+                              target.src = `/team/${member.id}.jpeg`;
+                            } else if (!target.dataset.triedNumJpg) {
+                              target.dataset.triedNumJpg = "true";
+                              target.src = `/team/${member.id}.jpg`;
+                            } else if (!target.dataset.triedNumPng) {
+                              target.dataset.triedNumPng = "true";
+                              target.src = `/team/${member.id}.png`;
+                            } else if (!target.dataset.triedFallback && member.fallbackImage) {
+                              target.dataset.triedFallback = "true";
+                              target.src = member.fallbackImage;
+                            }
+                          }}
                         />
                       </div>
                       
@@ -72,18 +105,40 @@ export const OurTeamPage: React.FC<OurTeamPageProps> = ({ onNavigateToContact })
                   {/* Details Column */}
                   <div className={`lg:col-span-7 ${isPhotoLeft ? 'lg:order-2' : 'lg:order-1'}`}>
                     
-                    <div className="flex items-center gap-2 mb-2">
-                      <span className="w-2.5 h-2.5 rounded-full bg-[#174d3a]"></span>
-                      <span className="text-xs font-mono font-semibold text-[#206a4f] uppercase tracking-wider">
-                        {member.role}
-                      </span>
+                    <div className="flex flex-wrap items-center justify-between gap-3 mb-2">
+                      <div className="flex items-center gap-2">
+                        <span className="w-2.5 h-2.5 rounded-full bg-[#174d3a]"></span>
+                        <span className="text-xs font-mono font-semibold text-[#206a4f] uppercase tracking-wider">
+                          {member.role}
+                        </span>
+                      </div>
+
+                      {/* LinkedIn Profile Link */}
+                      {member.linkedin ? (
+                        <a
+                          href={member.linkedin}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#0077b5] hover:bg-[#005f93] text-white text-xs font-semibold shadow-sm transition-all group"
+                          title={`Visit ${member.name}'s LinkedIn profile`}
+                        >
+                          <LinkedinIcon className="w-3.5 h-3.5 fill-current" />
+                          <span>LinkedIn</span>
+                          <ExternalLink className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
+                        </a>
+                      ) : (
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gray-100 border border-gray-200 text-gray-400 text-xs font-medium">
+                          <LinkedinIcon className="w-3 h-3 fill-current" />
+                          <span>Direct Desk</span>
+                        </span>
+                      )}
                     </div>
 
                     <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#081d2c] mb-3">
                       {member.name}
                     </h2>
 
-                    <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#e1f0ff] border border-[#c8dcf0] rounded-full text-xs font-semibold text-[#174d3a] mb-6">
+                    <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#e1f0ff] border border-[#c8dcf0] rounded-full text-xs font-semibold text-[#174d3a] mb-5">
                       <Award className="w-3.5 h-3.5 text-[#dbaa53]" />
                       <span>Domain: {member.specialization}</span>
                     </div>
@@ -91,6 +146,17 @@ export const OurTeamPage: React.FC<OurTeamPageProps> = ({ onNavigateToContact })
                     <p className="text-sm sm:text-base text-[#404944] leading-relaxed mb-6 font-light">
                       {member.bio}
                     </p>
+
+                    {/* Architectural & Engineering Contribution */}
+                    <div className="bg-[#f6f9ff] border border-[#c8dcf0] rounded-xl p-4 sm:p-5 mb-6 shadow-sm">
+                      <div className="flex items-center gap-2 text-xs font-bold text-[#003525] uppercase tracking-wider mb-2">
+                        <Cpu className="w-4 h-4 text-[#dbaa53]" />
+                        <span>Platform Architecture & Engineering Contribution</span>
+                      </div>
+                      <p className="text-xs sm:text-sm text-[#081d2c] leading-relaxed font-mono bg-white p-3 rounded-lg border border-[#c8dcf0]/60">
+                        {member.architectureContribution}
+                      </p>
+                    </div>
 
                     <div className="pt-6 border-t border-gray-100 flex flex-wrap items-center justify-between gap-4">
                       <div className="text-xs text-gray-500 flex items-center gap-2">

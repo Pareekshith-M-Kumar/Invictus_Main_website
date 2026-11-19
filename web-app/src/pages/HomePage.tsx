@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { 
   ShieldCheck, 
   ArrowRight, 
@@ -28,37 +28,51 @@ interface HomePageProps {
 export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectSpice }) => {
   const [isPlaying, setIsPlaying] = useState(true);
   const [isMuted, setIsMuted] = useState(true);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    if (videoRef.current) {
+      videoRef.current.volume = 0;
+      videoRef.current.muted = true;
+    }
+  }, []);
 
   // Key sample commodities to showcase on home matching the design screenshot
   const featuredSpices = SPICES_DATA.slice(0, 6);
 
   return (
-    <div className="min-h-screen bg-[#f6f9ff]">
+    <div className="min-h-screen w-full bg-[#f6f9ff]">
       
       {/* 1. HERO SECTION WITH VIDEO CONTAINER & CINEMATIC OVERLAY */}
       <section className="relative w-full overflow-hidden bg-[#081d2c] text-white">
         
         {/* Video Canvas Container (user requested dedicated video space) */}
-        <div className="relative w-full h-[580px] lg:h-[650px] overflow-hidden bg-black">
-          {/* Real high quality maritime / spice cargo background video stream */}
+        <div className="relative w-full min-h-[560px] h-[580px] lg:h-[650px] overflow-hidden bg-black">
+          {/* Background video bg_intro with 100% opacity and zero volume */}
           <video
+            ref={videoRef}
             autoPlay
             loop
             muted={isMuted}
             playsInline
-            className="absolute inset-0 w-full h-full object-cover opacity-60 scale-105 transition-transform duration-1000"
+            className="absolute inset-0 w-full h-full object-cover opacity-100 scale-105 transition-transform duration-1000"
             poster="/screen.png"
           >
-            {/* High sea container vessel / logistics scenic video */}
+            {/* Primary custom video bg_intro */}
+            <source src="/bg_intro.mp4" type="video/mp4" />
+            <source src="bg_intro.mp4" type="video/mp4" />
+            <source src="/bg_intro.webm" type="video/webm" />
+            <source src="/bg_intro" type="video/mp4" />
+            {/* Fallback maritime cargo logistics video */}
             <source 
               src="https://assets.mixkit.co/videos/preview/mixkit-cargo-ship-sailing-in-the-sea-41584-large.mp4" 
               type="video/mp4" 
             />
           </video>
 
-          {/* Deep Forest Green Gradient Overlay as per DESIGN.md */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#003525]/95 via-[#003525]/80 to-transparent"></div>
-          <div className="absolute inset-0 bg-gradient-to-t from-[#081d2c] via-transparent to-black/40"></div>
+          {/* Deep Forest Green Gradient Overlay for clear text contrast over 100% video */}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#003525]/80 via-[#003525]/50 to-transparent pointer-events-none"></div>
+          <div className="absolute inset-0 bg-gradient-to-t from-[#081d2c]/90 via-transparent to-black/30 pointer-events-none"></div>
 
           {/* Hero Content Overlay */}
           <div className="relative z-10 max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex flex-col justify-center">
@@ -238,7 +252,23 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectSpice })
                   <img 
                     src={spice.image} 
                     alt={spice.name}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    onError={(e) => {
+                      const target = e.currentTarget;
+                      if (!target.dataset.triedNumber) {
+                        target.dataset.triedNumber = "true";
+                        target.src = `/spices/${spice.id}.jpg`;
+                      } else if (!target.dataset.triedPng) {
+                        target.dataset.triedPng = "true";
+                        target.src = `/spices/${spice.id}.png`;
+                      } else if (!target.dataset.triedNamePng) {
+                        target.dataset.triedNamePng = "true";
+                        target.src = spice.image.replace('.jpg', '.png');
+                      } else if (!target.dataset.triedFallback && spice.fallbackImage) {
+                        target.dataset.triedFallback = "true";
+                        target.src = spice.fallbackImage;
+                      }
+                    }}
                   />
                   <div className="absolute top-3 left-3 bg-[#081d2c]/90 text-white text-[10px] font-mono px-2.5 py-1 rounded">
                     HS {spice.hsCode.split(' ')[0]}
@@ -297,7 +327,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectSpice })
               onClick={() => onNavigate('Products')}
               className="inline-flex items-center gap-2 px-8 py-3.5 bg-[#003525] hover:bg-[#174d3a] text-white font-semibold text-sm rounded-md shadow-md transition-all"
             >
-              Browse All 37 Spices in Product Dossier <ArrowRight className="w-4 h-4 text-[#dbaa53]" />
+              Browse All {SPICES_DATA.length} Spices in Product Dossier <ArrowRight className="w-4 h-4 text-[#dbaa53]" />
             </button>
           </div>
 
