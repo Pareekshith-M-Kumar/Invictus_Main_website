@@ -6,7 +6,7 @@ Recommended Filenames (JPEG / JPG):
 3. 3_sayed_abdul_rahman.jpeg   (or 3_sayed_abdul_rahman.jpg)
 4. 4_rakshith_sindhe_e.jpeg    (or 4_rakshith_sindhe_e.jpg)
 5. 5_trisha_jm.jpeg            (or 5_trisha_jm.jpg)
-6. 6_sai_varsha_ks.jpeg        (or 6_sai_varsha_ks.jpg)
+6. 6_thanushree_m_n.jpeg        (or 6_thanushree_m_n.jpg)
 
 Simple Number Names (also supported):
 1.jpeg  (or 1.jpg)

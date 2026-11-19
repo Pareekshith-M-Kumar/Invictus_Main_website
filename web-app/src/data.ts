@@ -422,13 +422,13 @@ export const TEAM_MEMBERS: TeamMember[] = [
   },
   {
     id: 6,
-    name: "Sai Varsha KS",
+    name: "Thanushree M N",
     role: "Lead Directory & Provenance Engineer",
     bio: "Architecting pan-European and Indian trade registry extraction pipelines, guaranteeing verifiable source citations and commercial data provenance from farm gate to international ports.",
     specialization: "Trade Registry Extraction & Provenance Integrity",
     architectureContribution: "Architects pan-European and Indian trade registry extraction pipelines, enforcing cryptographic SHA-256 DOM snapshots, verbatim source citations, and commercial data quarantine.",
-    linkedin: "https://www.linkedin.com/in/sai-varsha-k-s-613980394/",
-    image: "/team/6_sai_varsha_ks.jpeg",
+    linkedin: "https://www.linkedin.com/in/thanushree-m-n-a6b8482bb?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+    image: "/team/6_thanushree_m_n.jpeg",
     fallbackImage: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=600&q=80"
   }
 ];
