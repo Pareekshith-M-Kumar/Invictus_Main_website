@@ -42,7 +42,7 @@ A specialized catalog featuring full technical dossiers, HS Tariff codes, chemic
 
 ### 4. Leadership & Engineering Governance ("Our Team")
 Profiles the multi-disciplinary team driving agricultural telemetry, semantic retrieval pipelines, documentary credit guardrails, and cryptographic provenance:
-- **Manohar MN** — Founder & CEO
+- **Manohar MN** — Founder & Principal Architect
 - **Pareekshith M Kumar** — DataOps & Semantic Memory Lead
 - **Sayed Abdul Rahman** — Financial & Customs Telemetry Lead
 - **Rakshith Sindhe E** — Scientific Proof & Deal Graph Lead

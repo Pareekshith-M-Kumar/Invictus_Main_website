@@ -369,7 +369,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
   {
     id: 1,
     name: "Manohar MN",
-    role: "Founder & CEO",
+    role: "Founder & Principal Architect",
     bio: "Pioneering sovereign agricultural trade corridors between Indian smallholder farmer cooperatives and tier-1 global food conglomerates. Leading enterprise vision, commodity origin procurement, and multi-tier institutional governance.",
     specialization: "International Trade Governance & Sovereign Procurement",
     architectureContribution: "Founding enterprise architecture, sovereign origin supply chain corridors, institutional buyer governance, and multi-currency international contracting framework.",
