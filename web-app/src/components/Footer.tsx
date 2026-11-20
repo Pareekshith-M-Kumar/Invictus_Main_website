@@ -90,12 +90,12 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 <span className="logo-fallback">IC</span>
               </div>
               <div>
-                <h4 className="font-serif font-bold text-white tracking-wide text-lg">INVICTUS-CORE</h4>
+                <h4 className="font-serif font-bold text-white tracking-wide text-lg">INVICTUS-GLOBAL</h4>
                 <p className="text-[10px] text-gray-400 tracking-wider uppercase font-semibold">Indian Spices & Global Trade</p>
               </div>
             </div>
             <p className="text-gray-300 text-xs leading-relaxed mb-4">
-              INVICTUS-CORE is a sovereign-grade agricultural trade enterprise connecting sovereign Indian cooperatives with international food manufacturers, blenders, and global processing conglomerates.
+              INVICTUS-GLOBAL is a sovereign-grade agricultural trade enterprise connecting sovereign Indian cooperatives with international food manufacturers, blenders, and global processing conglomerates.
             </p>
             <div className="inline-flex items-center gap-2 bg-[#003525] border border-emerald-800/80 px-3 py-1.5 rounded text-[11px] text-emerald-200">
               <ShieldCheck className="w-3.5 h-3.5 text-[#dbaa53]" /> Spices Board Reg: IND-EX-99201

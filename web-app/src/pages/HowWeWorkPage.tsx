@@ -292,7 +292,7 @@ export const HowWeWorkPage: React.FC<HowWeWorkPageProps> = ({ onNavigateToContac
               <div className="absolute top-0 left-0 right-0 h-1.5 bg-rose-500"></div>
               <div className="flex items-center gap-2 text-rose-700 font-bold text-sm mb-3">
                 <XCircle className="w-5 h-5 text-rose-500" />
-                <span>OUTCOME: FAIL</span>
+                <span>OUTCOME: BLOCKED</span>
               </div>
               <p className="text-xs text-[#081d2c] font-semibold mb-2">
                 A limit is exceeded or a contaminant is found.

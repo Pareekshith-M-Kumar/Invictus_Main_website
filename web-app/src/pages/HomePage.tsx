@@ -396,96 +396,31 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectSpice })
       </section>
 
 
-      {/* 5. MARITIME CORRIDORS & TRANSIT SCHEDULES (Dark Forest Section) */}
+      {/* 5. MARITIME CORRIDORS & TRANSIT ARCHITECTURE (Dark Forest Section) */}
       <section className="bg-[#003525] text-white py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            
-            <div className="lg:col-span-5">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-[#174d3a] border border-[#206a4f] text-xs font-semibold text-[#dbaa53] uppercase mb-4">
-                <Ship className="w-3.5 h-3.5" /> MARITIME CORRIDORS
-              </div>
-              <h2 className="text-3xl sm:text-4xl font-serif font-bold mb-4 leading-tight">
-                India to Global Ports Transit Architecture
-              </h2>
-              <p className="text-gray-300 text-sm leading-relaxed mb-6 font-light">
-                Operating from premier deep-water container transshipment ports in South and West India. Real-time slot allocation with tier-one shipping lines ensures predictable transit schedules.
-              </p>
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#174d3a] border border-[#206a4f] text-xs font-semibold text-[#dbaa53] uppercase mb-4">
+            <Ship className="w-3.5 h-3.5" /> MARITIME CORRIDORS
+          </div>
 
-              <div className="space-y-3 text-xs">
-                <div className="flex items-start gap-2">
-                  <span className="w-2 h-2 rounded-full bg-[#dbaa53] mt-1 shrink-0"></span>
-                  <p><strong className="text-white">Origin Ports:</strong> Cochin (COK) • JNPT Mumbai (BOM) • Chennai Port (MAA)</p>
-                </div>
-                <div className="flex items-start gap-2">
-                  <span className="w-2 h-2 rounded-full bg-[#dbaa53] mt-1 shrink-0"></span>
-                  <p><strong className="text-white">Stuffing Modes:</strong> 20ft Dry Box • 40ft High Cube • Active Ventilation • Reefer Preservation</p>
-                </div>
-              </div>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif font-bold mb-4 leading-tight max-w-3xl mx-auto">
+            India to Global Ports Transit Architecture
+          </h2>
+
+          <p className="text-gray-300 text-sm sm:text-base leading-relaxed mb-8 font-light max-w-3xl mx-auto">
+            Operating from premier deep-water container transshipment ports in South and West India. Real-time slot allocation with tier-one shipping lines ensures predictable transit schedules.
+          </p>
+
+          <div className="flex flex-col sm:flex-row items-stretch justify-center gap-4 max-w-3xl mx-auto text-xs sm:text-sm">
+            <div className="flex-1 flex items-center gap-3 px-5 py-3.5 rounded-xl bg-[#174d3a]/80 border border-[#206a4f] text-left">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#dbaa53] shrink-0"></span>
+              <p><strong className="text-white">Origin Ports:</strong> <span className="text-gray-300">Cochin (COK) • JNPT Mumbai (BOM) • Chennai Port (MAA)</span></p>
             </div>
-
-            {/* Schedule Table Card */}
-            <div className="lg:col-span-7">
-              <div className="bg-white text-[#081d2c] rounded-xl p-6 sm:p-8 shadow-2xl">
-                <div className="flex justify-between items-center pb-4 mb-4 border-b border-[#c8dcf0]">
-                  <span className="font-serif font-bold text-base text-[#003525]">Standard Export Corridors</span>
-                  <span className="text-[11px] font-mono text-[#206a4f] uppercase font-semibold">Active Schedules</span>
-                </div>
-
-                <div className="space-y-4">
-                  <div className="p-3 rounded-lg bg-[#f6f9ff] border border-[#c8dcf0] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                    <div>
-                      <p className="font-semibold text-xs text-[#081d2c]">Cochin / JNPT → Rotterdam & Antwerp</p>
-                      <p className="text-[11px] text-gray-500">North European Grinding Mills</p>
-                    </div>
-                    <div className="text-right">
-                      <span className="text-xs font-bold text-[#003525]">22 - 26 Days</span>
-                      <p className="text-[10px] text-[#206a4f] font-medium">Weekly Direct</p>
-                    </div>
-                  </div>
-
-                  <div className="p-3 rounded-lg bg-[#f6f9ff] border border-[#c8dcf0] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                    <div>
-                      <p className="font-semibold text-xs text-[#081d2c]">JNPT / Cochin → Jebel Ali, UAE</p>
-                      <p className="text-[11px] text-gray-500">GCC & Middle East Re-export Hub</p>
-                    </div>
-                    <div className="text-right">
-                      <span className="text-xs font-bold text-[#003525]">4 - 6 Days</span>
-                      <p className="text-[10px] text-[#206a4f] font-medium">3x Weekly</p>
-                    </div>
-                  </div>
-
-                  <div className="p-3 rounded-lg bg-[#f6f9ff] border border-[#c8dcf0] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                    <div>
-                      <p className="font-semibold text-xs text-[#081d2c]">Chennai / Cochin → Port of Singapore</p>
-                      <p className="text-[11px] text-gray-500">Southeast Asia Transshipment</p>
-                    </div>
-                    <div className="text-right">
-                      <span className="text-xs font-bold text-[#003525]">7 - 9 Days</span>
-                      <p className="text-[10px] text-[#206a4f] font-medium">Direct Express</p>
-                    </div>
-                  </div>
-
-                  <div className="p-3 rounded-lg bg-[#f6f9ff] border border-[#c8dcf0] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                    <div>
-                      <p className="font-semibold text-xs text-[#081d2c]">JNPT → New York / Savannah / Houston</p>
-                      <p className="text-[11px] text-gray-500">North America US East Coast</p>
-                    </div>
-                    <div className="text-right">
-                      <span className="text-xs font-bold text-[#003525]">28 - 32 Days</span>
-                      <p className="text-[10px] text-[#206a4f] font-medium">Bi-Weekly FCL</p>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="mt-4 pt-4 border-t border-gray-100 flex justify-between text-[11px] text-gray-500">
-                  <span>Container: Kraft-Desiccant Liners Installed</span>
-                  <span className="text-[#206a4f] font-semibold">100% Moisture Guarantee</span>
-                </div>
-              </div>
+            <div className="flex-1 flex items-center gap-3 px-5 py-3.5 rounded-xl bg-[#174d3a]/80 border border-[#206a4f] text-left">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#dbaa53] shrink-0"></span>
+              <p><strong className="text-white">Stuffing Modes:</strong> <span className="text-gray-300">20ft Dry Box • 40ft High Cube • Active Ventilation • Reefer Preservation</span></p>
             </div>
-
           </div>
 
         </div>

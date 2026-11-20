@@ -79,7 +79,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
             </div>
             <div className="flex flex-col">
               <span className="font-serif font-bold text-xl tracking-tight text-[#081d2c] flex items-center gap-2">
-                INVICTUS-CORE
+                INVICTUS-GLOBAL
               </span>
               <span className="text-[10px] tracking-widest font-semibold uppercase text-[#206a4f]">
                 INDIAN SPICES & GLOBAL TRADE
