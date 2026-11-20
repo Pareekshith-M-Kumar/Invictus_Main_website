@@ -26,6 +26,7 @@ export const ContactUsPage: React.FC = () => {
 
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [agreedToTerms, setAgreedToTerms] = useState(false);
 
   const officialPhone = "9008567827";
   const officialEmail = "manohar.mn@invictus-global.in";
@@ -33,6 +34,7 @@ export const ContactUsPage: React.FC = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!agreedToTerms) return;
     setLoading(true);
 
     try {
@@ -212,6 +214,7 @@ export const ContactUsPage: React.FC = () => {
                   <button
                     onClick={() => {
                       setSubmitted(false);
+                      setAgreedToTerms(false);
                       setFormData({
                         name: '',
                         email: '',
@@ -319,12 +322,31 @@ export const ContactUsPage: React.FC = () => {
                     />
                   </div>
 
+                  {/* GDPR / DPDP Consent Checkbox */}
+                  <div className="flex items-start gap-3 pt-2">
+                    <input 
+                      type="checkbox"
+                      id="consent-checkbox"
+                      required
+                      checked={agreedToTerms}
+                      onChange={(e) => setAgreedToTerms(e.target.checked)}
+                      className="mt-0.5 w-4 h-4 text-[#174d3a] border-[#c8dcf0] rounded focus:ring-[#174d3a] accent-[#174d3a] cursor-pointer shrink-0"
+                    />
+                    <label htmlFor="consent-checkbox" className="text-xs text-[#404944] leading-relaxed cursor-pointer select-none">
+                      I agree to Invictus-Core processing my contact details to respond to this trade inquiry under UK/EU GDPR and India's DPDP Act. Commercial pricing and company identities are kept strictly confidential.
+                    </label>
+                  </div>
+
                   {/* Send Button */}
                   <div className="pt-2">
                     <button
                       type="submit"
-                      disabled={loading}
-                      className="w-full py-4 bg-[#174d3a] hover:bg-[#206a4f] text-white font-semibold text-xs uppercase tracking-widest rounded-md shadow-lg transition-all flex items-center justify-center gap-2"
+                      disabled={loading || !agreedToTerms}
+                      className={`w-full py-4 text-white font-semibold text-xs uppercase tracking-widest rounded-md shadow-lg transition-all flex items-center justify-center gap-2 ${
+                        !agreedToTerms || loading
+                          ? 'bg-gray-400 cursor-not-allowed opacity-80'
+                          : 'bg-[#174d3a] hover:bg-[#206a4f]'
+                      }`}
                     >
                       {loading ? (
                         <span>Logging Inquiry in Trade Registry...</span>
