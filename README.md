@@ -48,6 +48,7 @@ Profiles the multi-disciplinary team driving agricultural telemetry, semantic re
 - **Rakshith Sindhe E** — Scientific Proof & Deal Graph Lead
 - **Trisha JM** — Validation Gateway & Governance Lead
 - **Thanushree M N** — Lead Directory & Provenance Engineer
+- **Bhavana S Yadgir** — Founding Export & Commercial Operations Lead
 
 ### 5. Interactive RFQ & Contact Desk
 - Direct Request For Quotation (RFQ) generator.

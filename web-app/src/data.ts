@@ -430,5 +430,16 @@ export const TEAM_MEMBERS: TeamMember[] = [
     linkedin: "https://www.linkedin.com/in/thanushree-m-n-a6b8482bb?utm_source=share_via&utm_content=profile&utm_medium=member_android",
     image: "/team/6_thanushree_m_n.jpeg",
     fallbackImage: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=600&q=80"
+  },
+  {
+    id: 7,
+    name: "Bhavana S Yadgir",
+    role: "Founding Export & Commercial Operations Lead",
+    bio: "Node 0-L / Ops (Non-Technical Commercial Co-Pilot). Driving origin procurement logistics, international shipment dispatch coordination, and commercial operations for containerized spice consignments.",
+    specialization: "Export Operations & Commercial Co-Pilot",
+    architectureContribution: "Node 0-L / Ops (Non-Technical Commercial Co-Pilot): Operational trade workflows, cross-border commercial co-piloting, farmer cooperative dispatch synchronisation, and trade fulfillment guardrails.",
+    linkedin: "https://www.linkedin.com/in/bhavana-s-yadgir-38a8472bb?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+    image: "/team/7_bhavana_s_yadgir.jpeg",
+    fallbackImage: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=600&q=80"
   }
 ];
